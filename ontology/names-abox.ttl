@@ -1,0 +1,52 @@
+@prefix xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#names-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns11#names> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Namespaces in XML 1.1 name examples"@en ;
+    rdfs:comment "One recommendation, one namespace name that is an IRI and not a URI, one expanded name, one element, one document, and one prefix undeclaration. No XML 1.1 class is redeclared here."@en .
+
+xmlns11:secondEdition a xmlns11:Namespaces11Recommendation , markup:HostSpecification ;
+    rdfs:label "Namespaces in XML 1.1 (Second Edition), 16 August 2006"@en ;
+    markup:defines xmlns11:namespaces11Language .
+
+xmlns11:namespaces11Language a xmlns11:Namespaces11Language ;
+    rdfs:label "Namespaces in XML 1.1 language"@en .
+
+xmlns11:sampleNamespaceName a xmlns11:NonUriIriNamespaceName ;
+    rdfs:label "sample namespace name outside the URI repertoire"@en .
+
+xmlns11:sampleNamespace a xmlns11:XMLNamespace ;
+    rdfs:label "sample namespace"@en ;
+    xmlns11:identifiedBy xmlns11:sampleNamespaceName .
+
+xmlns11:sampleLocalName a xmlns11:LocalName ;
+    rdfs:label "sample local name"@en .
+
+xmlns11:sampleExpandedName a xmlns11:ExpandedName ;
+    rdfs:label "sample expanded name"@en ;
+    xmlns11:hasNamespaceName xmlns11:sampleNamespaceName ;
+    xmlns11:hasLocalName xmlns11:sampleLocalName .
+
+xmlns11:sampleElement a xmlns11:NamespaceWellFormedElement ;
+    rdfs:label "sample namespace-well-formed element"@en ;
+    xmlns11:hasExpandedName xmlns11:sampleExpandedName .
+
+xmlns11:sampleDocument a xmlns11:NamespaceWellFormedDocument ;
+    rdfs:label "sample namespace-well-formed document"@en ;
+    xmlns11:usesNamespaceName xmlns11:sampleNamespaceName .
+
+xmlns11:sampleBinding a xmlns11:PrefixedNamespaceBinding ;
+    rdfs:label "sample prefixed namespace binding"@en ;
+    xmlns11:hasDeclaredNamespaceName xmlns11:sampleNamespaceName .
+
+xmlns11:sampleUndeclaration a xmlns11:PrefixUndeclaration ;
+    rdfs:label "sample prefix undeclaration"@en .
+
+xmlns11:sampleEmptyString a xmlns11:EmptyString ;
+    rdfs:label "sample empty string"@en .

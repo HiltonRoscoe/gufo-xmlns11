@@ -1,0 +1,112 @@
+@prefix xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation-record module. Imports the citation vocabulary. Does not import
+# https://hiltonroscoe.com/ns/gufo/xmlns# or https://hiltonroscoe.com/ns/gufo/xml#.
+# A reasoned spine does not import this vocabulary. The citation properties
+# are declared in this file so the unioned ontology is OWL 2 DL.
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Namespaces in XML 1.1 citation records"@en ;
+    rdfs:comment "Edition strings for documents incorporated by reference. No classes of those documents are declared here. The citation properties are declared in this file so the unioned ontology is OWL 2 DL. The import names the shared vocabulary."@en .
+
+cit:citedEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledBy a owl:ObjectProperty .
+
+# T5. Cited edition and modeled edition are the same string. The documents
+# module is the ontology this specification imports.
+<https://hiltonroscoe.com/ns/gufo/xml11#documents> a owl:NamedIndividual .
+
+xmlns11:xml11 a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML 1.1"@en ;
+    cit:citedEdition "XML 1.1 (Second Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml11#documents> .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#documents> cit:modeledEdition "XML 1.1 (Second Edition), 16 August 2006" .
+
+# T2. Namespaces in XML 1.0. Appendix D incorporates the 1.0 errata as of
+# 6 December 2002 and then names two further changes. The modeled edition is
+# the Third Edition. The strings differ, so this module does not import it.
+<https://hiltonroscoe.com/ns/gufo/xmlns#> a owl:NamedIndividual .
+
+xmlns11:xmlns10 a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0"@en ;
+    cit:citedEdition "Namespaces in XML 1.0, errata as of 6 December 2002" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "Different edition. Prefix undeclaring and IRI namespace names are the two substantive changes. Alignment is in ontology/alignment.ttl. No import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+
+# T2. Cited edition is the bibliographic entry [XML]. Modeled edition is the
+# edition string of https://hiltonroscoe.com/ns/gufo/xml#. They differ.
+<https://hiltonroscoe.com/ns/gufo/xml#> a owl:NamedIndividual .
+
+xmlns11:xml10 a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML 1.0"@en ;
+    cit:citedEdition "XML 1.0 (Fourth Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "Normative reference [XML]. The family ontology models the Fifth Edition. No import and no subclass."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+# T4. Earlier edition of this recommendation. Not tracks. Not a second language.
+xmlns11:namespaces11FirstEdition a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.1 (First Edition)"@en ;
+    cit:citedEdition "Namespaces in XML 1.1, 4 February 2004" ;
+    rdfs:comment "Family member, not the tracked edition. This ontology models the Second Edition of 16 August 2006 and does not point modeledBy at itself for that earlier edition."@en .
+
+xmlns11:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "IETF RFC 2119"@en ;
+    cit:citedEdition "RFC 2119, March 1997" ;
+    rdfs:comment "Requirement words. No ontology. Pinned as references/rfc2119.txt."@en .
+
+xmlns11:rfc2141 a markup:ReferencedPublication ;
+    rdfs:label "IETF RFC 2141"@en ;
+    cit:citedEdition "RFC 2141, May 1997" ;
+    rdfs:comment "URN syntax cited by the normative references. No ontology. Not pinned."@en .
+
+xmlns11:rfc3986 a markup:ReferencedPublication ;
+    rdfs:label "IETF RFC 3986"@en ;
+    cit:citedEdition "RFC 3986, January 2005" ;
+    rdfs:comment "URI syntax cited by this recommendation. No import. No second URI class. Pinned as references/rfc3986.txt."@en .
+
+xmlns11:rfc3629 a markup:ReferencedPublication ;
+    rdfs:label "IETF RFC 3629"@en ;
+    cit:citedEdition "RFC 3629, November 2003" ;
+    rdfs:comment "UTF-8 cited by the normative references. No ontology. Not pinned."@en .
+
+xmlns11:rfc3987 a markup:ReferencedPublication ;
+    rdfs:label "IETF RFC 3987"@en ;
+    cit:citedEdition "RFC 3987, January 2005" ;
+    rdfs:comment "IRI syntax cited as the namespace-name reference. No import. No second IRI class. Pinned as references/rfc3987.txt."@en .
+
+xmlns11:errata10 a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0 errata"@en ;
+    cit:citedEdition "Namespaces in XML errata, as of 6 December 2002" ;
+    rdfs:comment "Non-normative reference. Incorporated by Appendix D. Not a second language. Not pinned."@en .
+
+xmlns11:errata11 a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.1 errata"@en ;
+    cit:citedEdition "Namespaces in XML 1.1 errata, as of 1 June 2006" ;
+    rdfs:comment "Non-normative reference. The Second Edition incorporates this errata list. Not a second language. Not pinned."@en .
+
+xmlns11:relativeUriBallot a markup:ReferencedPublication ;
+    rdfs:label "Relative URI deprecation ballot"@en ;
+    cit:citedEdition "W3C XML Plenary Ballot on relative URI references, 6 September 2000" ;
+    rdfs:comment "Non-normative note behind the deprecation of relative namespace names. Not pinned. Deprecation is not a prohibition."@en .
+
+xmlns11:requirements a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.1 Requirements"@en ;
+    cit:citedEdition "Namespaces in XML 1.1 Requirements, March 2002" ;
+    rdfs:comment "Working draft cited as a non-normative reference. Not the tracked recommendation. Not pinned."@en .

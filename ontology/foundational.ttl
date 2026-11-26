@@ -1,0 +1,45 @@
+@prefix xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference row, before any axiom.
+# Normative reference [XML 1.1] names XML 1.1 (Second Edition), 16 August 2006.
+# https://hiltonroscoe.com/ns/gufo/xml11#documents models that same edition.
+# Section 7 requires a conforming document to be XML 1.1 well-formed, so the
+# document still has one root element and still obeys the XML 1.1 character
+# rules, and an element still has exactly one element type. Those parent
+# axioms hold. The documents module is imported here. The two narrowings
+# are in ontology/names.ttl. The expanded name is not an element type.
+# Namespaces in XML 1.0 is a different edition. Citation is
+# ontology/references.ttl. markup:alignsWith is ontology/alignment.ttl.
+# This ontology does not import https://hiltonroscoe.com/ns/gufo/xmlns#.
+# Normative reference [XML] names XML 1.0 (Fourth Edition), 16 August 2006.
+# https://hiltonroscoe.com/ns/gufo/xml# models the Fifth Edition of
+# 26 November 2008. Citation and alignment, not an import, and not a subclass.
+# No domain class is declared in this file.
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xml11#documents> ;
+    dc:title "gUFO-Namespaces in XML 1.1 spine"@en ;
+    rdfs:comment """
+        Phase 1 spine of Namespaces in XML 1.1 (Second Edition), 16 August 2006.
+        gUFO, markup, and the XML 1.1 documents module are imported.
+        The documents module is the edition named by normative reference [XML 1.1].
+        No domain class is declared in this file. Classes are in ontology/names.ttl.
+        Namespaces in XML 1.0 and XML 1.0 are cited and aligned, not imported.
+        Do not paste specification text.
+        xmlns11:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+xmlns11:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

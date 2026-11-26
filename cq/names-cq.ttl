@@ -1,0 +1,143 @@
+@prefix xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Name questions. A negative is inconsistency or disjoint.
+# An expected count of 0 is not used.
+<https://hiltonroscoe.com/ns/gufo/xmlns11#names-cq> a owl:Ontology ;
+    dc:title "gUFO-Namespaces in XML 1.1 name competency questions"@en ;
+    rdfs:comment "Positive entailments for the sample document, the XML 1.1 parents, and the alignment. The negatives are the disjoint pairs and the two forbidden subclasses."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#cq-sample-document> a cq:Question ;
+    cq:id "sample-document" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#>
+        ASK { xmlns11:sampleDocument a xmlns11:NamespaceWellFormedDocument }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#cq-sample-is-xml11-document> a cq:Question ;
+    cq:id "sample-is-xml11-document" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#>
+        PREFIX xml11: <https://hiltonroscoe.com/ns/gufo/xml11#>
+        ASK { xmlns11:sampleDocument a xml11:Document }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#cq-sample-element-is-xml11-element> a cq:Question ;
+    cq:id "sample-element-is-xml11-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#>
+        PREFIX xml11: <https://hiltonroscoe.com/ns/gufo/xml11#>
+        ASK { xmlns11:sampleElement a xml11:Element }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#cq-sample-expanded-name> a cq:Question ;
+    cq:id "sample-expanded-name" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#>
+        ASK { xmlns11:sampleExpandedName a xmlns11:ExpandedName }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#cq-sample-undeclaration> a cq:Question ;
+    cq:id "sample-undeclaration" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#>
+        ASK { xmlns11:sampleUndeclaration a xmlns11:PrefixUndeclaration }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#cq-document-aligns> a cq:Question ;
+    cq:id "document-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#>
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xmlns11:NamespaceWellFormedDocument markup:alignsWith xmlns:NamespaceWellFormedDocument }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#cq-expanded-name-aligns> a cq:Question ;
+    cq:id "expanded-name-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#>
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xmlns11:ExpandedName markup:alignsWith xmlns:ExpandedName }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#cq-namespace-name-not-empty> a cq:Question ;
+    cq:id "namespace-name-not-empty" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlns11:NamespaceName ;
+    cq:right xmlns11:EmptyString .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#cq-uri-iri-split> a cq:Question ;
+    cq:id "uri-iri-split" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlns11:UriNamespaceName ;
+    cq:right xmlns11:NonUriIriNamespaceName .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#cq-expanded-name-not-element-type> a cq:Question ;
+    cq:id "expanded-name-not-element-type" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xmlns11:ExpandedName ;
+    cq:right xml11:ElementType .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#cq-forbidden-element-type> a cq:Question ;
+    cq:id "forbidden-element-type" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#> .
+        @prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xmlns11#forbidden-element-type-probe> a owl:Ontology .
+        xmlns11:ExpandedName rdfs:subClassOf xml11:ElementType .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#cq-forbidden-xmlns10-subclass> a cq:Question ;
+    cq:id "forbidden-xmlns10-subclass" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#> .
+        @prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        <https://hiltonroscoe.com/ns/gufo/xmlns11#forbidden-xmlns10-probe> a owl:Ontology .
+        xmlns:NamespaceWellFormedDocument a owl:Class .
+        xmlns11:NamespaceWellFormedDocument rdfs:subClassOf xmlns:NamespaceWellFormedDocument .
+        xmlns:NamespaceWellFormedDocument rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xmlns11:usesNamespaceName ;
+            owl:allValuesFrom xmlns11:UriNamespaceName
+        ] .
+        """ .
