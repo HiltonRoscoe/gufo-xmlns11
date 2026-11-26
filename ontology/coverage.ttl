@@ -1,0 +1,33 @@
+@prefix xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#coverage> a owl:Ontology ;
+    dc:title "gUFO-Namespaces in XML 1.1 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xmlns11:Coverage-2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xmlns11#ExpandedName> ;
+    rdfs:label "2.1 coverage"@en .
+
+xmlns11:Coverage-2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceName> ;
+    rdfs:label "2.2 coverage"@en .
+
+xmlns11:Coverage-6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xmlns11#PrefixUndeclaration> ;
+    rdfs:label "6.1 coverage"@en .
+
+xmlns11:Coverage-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceWellFormedDocument> ;
+    rdfs:label "7 coverage"@en .

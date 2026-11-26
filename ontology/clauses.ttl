@@ -1,0 +1,60 @@
+@prefix xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#clauses> a owl:Ontology ;
+    dc:title "gUFO-Namespaces in XML 1.1 clause manifest"@en ;
+    rdfs:comment "Leaves encoded in this claim. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Later productions are not leaves yet."@en .
+
+xmlns11:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "XML Namespaces"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2 XML Namespaces"@en .
+
+xmlns11:Clause-2_1 a cov:Clause ;
+    cov:parentClause xmlns11:Clause-2 ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Basic Concepts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1 Basic Concepts"@en .
+
+xmlns11:Clause-2_2 a cov:Clause ;
+    cov:parentClause xmlns11:Clause-2 ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Use of IRIs as Namespace Names"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 Use of IRIs as Namespace Names"@en .
+
+xmlns11:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "Applying Namespaces to Elements and Attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "6 Applying Namespaces to Elements and Attributes"@en .
+
+xmlns11:Clause-6_1 a cov:Clause ;
+    cov:parentClause xmlns11:Clause-6 ;
+    cov:clauseNumber "6.1" ;
+    cov:clauseTitle "Namespace Scoping"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.1 Namespace Scoping"@en .
+
+xmlns11:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ;
+    cov:clauseTitle "Conformance of Documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7 Conformance of Documents"@en .

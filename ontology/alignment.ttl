@@ -1,0 +1,35 @@
+@prefix xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The only module that states markup:alignsWith.
+# Namespaces in XML 1.0 is a different edition. Appendix D of the tracked
+# recommendation adds prefix undeclaring and replaces URI namespace names
+# with IRI namespace names. Alignment is not an import and not a subclass.
+# XML 1.0 Fourth Edition is not the Fifth Edition modeled at
+# https://hiltonroscoe.com/ns/gufo/xml#. Alignment is not an import and not
+# a subclass. Targets are named individuals only. This module does not
+# redeclare their classes.
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xmlns11#names> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Namespaces in XML 1.1 alignment"@en ;
+    rdfs:comment "Related, different identity. markup:alignsWith does not copy axioms and is not rdfs:subClassOf. The spine does not import Namespaces in XML 1.0 or XML 1.0."@en .
+
+xmlns:NamespaceWellFormedDocument a owl:NamedIndividual .
+xmlns:NamespaceWellFormedElement a owl:NamedIndividual .
+xmlns:ExpandedName a owl:NamedIndividual .
+xml1:Document a owl:NamedIndividual .
+xml1:Element a owl:NamedIndividual .
+
+xmlns11:NamespaceWellFormedDocument markup:alignsWith xmlns:NamespaceWellFormedDocument .
+xmlns11:NamespaceWellFormedDocument markup:alignsWith xml1:Document .
+xmlns11:NamespaceWellFormedElement markup:alignsWith xmlns:NamespaceWellFormedElement .
+xmlns11:NamespaceWellFormedElement markup:alignsWith xml1:Element .
+xmlns11:ExpandedName markup:alignsWith xmlns:ExpandedName .
