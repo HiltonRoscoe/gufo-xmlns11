@@ -1,0 +1,36 @@
+machine PrefixRemoval_flag /* Superposition. phase is retained. removedFlag records that the prefix association has been removed. The gluing invariant is phase = removed exactly when removedFlag is TRUE. */
+
+refines PrefixRemoval
+
+sees Xmlns11Undeclaration
+
+variables
+  phase /* Retained from PrefixRemoval. */
+  removedFlag /* The prefix association has been removed. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_removedFlag removedFlag∈BOOL
+  @glue phase=removed⇔removedFlag=TRUE /* Gluing invariant. Removed is exactly a completed undeclaration. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ bound
+  @init_removedFlag removedFlag ≔ FALSE
+  end
+
+  event remove /* Remove the prefix association and record that it is gone. Refines remove. */
+  refines remove
+  any declaration empty
+  where
+  @grd_phase phase=bound
+  @grd_declaration declaration∈Undeclaration
+  @grd_empty empty∈BOOL
+  @grd_value empty=TRUE
+  then
+  @act_phase phase ≔ removed
+  @act_removedFlag removedFlag ≔ TRUE
+  end
+
+end

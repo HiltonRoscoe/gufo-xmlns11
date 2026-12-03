@@ -1,0 +1,356 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xmlns11: <https://hiltonroscoe.com/ns/gufo/xmlns11#> .
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+
+# Sentences of clauses 2.1, 2.2, 6.1, and 7, plus the normative clauses
+# that have no declaring class. Not part of the reasoned ontology.
+# The names module does not import this document or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#names-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "Namespaces in XML 1.1 Event-B coverage"@en ;
+    rdfs:comment "Declaration recognition and prefix removal, and the passages that stay in OWL or outside this closure. The closure document for the leaves is https://hiltonroscoe.com/ns/gufo/xmlns11#names."@en .
+
+# --- recognition (clause 2.1) ----------------------------------------------
+
+xmlns11:EventB-rec-document a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlns11:NamespaceWellFormedDocument ;
+    ebcov:rodinComponent "Xmlns11Recognition.buc" ;
+    ebcov:rodinElement "Document" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceWellFormedDocument; class: Transition; claim: phase = pending / phase = acted. Carrier set of the conforming document whose declarations are recognized. The document kind stays in the names module."@en ;
+    rdfs:label "2.1 document Event-B coverage"@en .
+
+xmlns11:EventB-rec-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Xmlns11Recognition.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: none; class: Transition; claim: phase = pending / phase = acted. Enumerated machine state pending and acted. carrier: none. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "2.1 phase Event-B coverage"@en .
+
+xmlns11:EventB-recognize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlns11:NamespaceWellFormedDocument ;
+    ebcov:rodinComponent "DeclarationRecognition.bum" ;
+    ebcov:rodinElement "recognize" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "document∈Document" ;
+    ebcov:action "phase ≔ acted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceWellFormedDocument; class: Transition; claim: phase = pending / phase = acted. Clause 2.1 requires recognition of namespace declarations and prefixes, and requires that they be acted on. The document individual stays distinct from the event."@en ;
+    rdfs:label "2.1 recognize Event-B coverage"@en .
+
+xmlns11:EventB-recognize-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlns11:NamespaceWellFormedDocument ;
+    ebcov:rodinComponent "DeclarationRecognition_flag.bum" ;
+    ebcov:rodinElement "recognize" ;
+    ebcov:refines "recognize" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "document∈Document" ;
+    ebcov:guard "matches∈BOOL" ;
+    ebcov:guard "matches=TRUE" ;
+    ebcov:action "phase ≔ acted" ;
+    ebcov:action "actedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceWellFormedDocument; class: Transition; claim: phase = pending / phase = acted. Clause 6.1 applies a declaration to the names in its scope whose prefix matches. The matches guard is that enabling condition, strengthened on the same after-state. The concrete event records that the declarations have been acted on. The flag is not a second document class. An attribute is not the subject."@en ;
+    rdfs:label "2.1 recognize refinement Event-B coverage"@en .
+
+xmlns11:EventB-rec-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlns11:NamespaceWellFormedDocument ;
+    ebcov:rodinComponent "DeclarationRecognition_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceWellFormedDocument; class: Transition; claim: phase = pending / phase = acted. phase = acted exactly when actedFlag is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "2.1 gluing invariant"@en .
+
+xmlns11:EventB-rec-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlns11:NamespaceWellFormedDocument ;
+    ebcov:rodinComponent "DeclarationRecognition_flag.bum" ;
+    ebcov:rodinElement "actedFlag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceWellFormedDocument; class: Transition; claim: phase = pending / phase = acted. The flag is this machine's view of a completed recognition. It is not a processor and not a second class."@en ;
+    rdfs:label "2.1 acted flag Event-B coverage"@en .
+
+# --- prefix removal (clause 6.1) --------------------------------------------
+
+xmlns11:EventB-und-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "context" ;
+    ebcov:subject xmlns11:PrefixUndeclaration ;
+    ebcov:rodinComponent "Xmlns11Undeclaration.buc" ;
+    ebcov:rodinElement "Undeclaration" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#PrefixUndeclaration; class: Transition; claim: phase = bound / phase = removed. Carrier set of the prefix undeclaration. The class stays disjoint from a prefixed binding."@en ;
+    rdfs:label "6.1 undeclaration Event-B coverage"@en .
+
+xmlns11:EventB-und-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Xmlns11Undeclaration.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: none; class: Transition; claim: phase = bound / phase = removed. Enumerated machine state bound and removed. carrier: none. Not a gUFO class and not a second enumeration of an OWL one."@en ;
+    rdfs:label "6.1 phase Event-B coverage"@en .
+
+xmlns11:EventB-remove a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xmlns11:PrefixUndeclaration ;
+    ebcov:rodinComponent "PrefixRemoval.bum" ;
+    ebcov:rodinElement "remove" ;
+    ebcov:guard "phase=bound" ;
+    ebcov:guard "declaration∈Undeclaration" ;
+    ebcov:guard "empty∈BOOL" ;
+    ebcov:guard "empty=TRUE" ;
+    ebcov:action "phase ≔ removed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#PrefixUndeclaration; class: Transition; claim: phase = bound / phase = removed. Clause 6.1 says an empty declaration value removes any association of the prefix with a namespace name. The empty guard is that enabling condition. The undeclaration individual stays distinct from the event and from a prefixed binding."@en ;
+    rdfs:label "6.1 remove Event-B coverage"@en .
+
+xmlns11:EventB-remove-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlns11:PrefixUndeclaration ;
+    ebcov:rodinComponent "PrefixRemoval_flag.bum" ;
+    ebcov:rodinElement "remove" ;
+    ebcov:refines "remove" ;
+    ebcov:guard "phase=bound" ;
+    ebcov:guard "declaration∈Undeclaration" ;
+    ebcov:guard "empty∈BOOL" ;
+    ebcov:guard "empty=TRUE" ;
+    ebcov:action "phase ≔ removed" ;
+    ebcov:action "removedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#PrefixUndeclaration; class: Transition; claim: phase = bound / phase = removed. The concrete removal records that the prefix association is gone. The flag is not a second undeclaration class."@en ;
+    rdfs:label "6.1 remove refinement Event-B coverage"@en .
+
+xmlns11:EventB-und-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlns11:PrefixUndeclaration ;
+    ebcov:rodinComponent "PrefixRemoval_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#PrefixUndeclaration; class: Transition; claim: phase = bound / phase = removed. phase = removed exactly when removedFlag is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "6.1 gluing invariant"@en .
+
+xmlns11:EventB-und-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xmlns11:PrefixUndeclaration ;
+    ebcov:rodinComponent "PrefixRemoval_flag.bum" ;
+    ebcov:rodinElement "removedFlag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#PrefixUndeclaration; class: Transition; claim: phase = bound / phase = removed. The flag is this machine's view of a completed removal. It is not hasDeclaredNamespaceName and not a second class."@en ;
+    rdfs:label "6.1 removed flag Event-B coverage"@en .
+
+# --- clause 2.1 classifications ---------------------------------------------
+
+xmlns11:EventB-2_1-identified a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:XMLNamespace ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#XMLNamespace; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xmlns11#identifiedBy. Clause 2.1 identifies a namespace by one IRI reference. The functional link has no before and no after."@en ;
+    rdfs:label "2.1 namespace identification"@en .
+
+xmlns11:EventB-2_1-slot a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:ExpandedName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#ExpandedName; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xmlns11#hasNamespaceName. Clause 2.1 defines an expanded name as a pair whose namespace part is one namespace name, or has no value. That cardinality has no before and no after."@en ;
+    rdfs:label "2.1 namespace slot"@en .
+
+xmlns11:EventB-2_1-local a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:ExpandedName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#ExpandedName; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xmlns11#hasLocalName. Clause 2.1 says the local name is the name N whether or not that name is in a namespace. That cardinality has no before and no after."@en ;
+    rdfs:label "2.1 local name"@en .
+
+xmlns11:EventB-2_1-union a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:ScopeNamespace ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#ScopeNamespace; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceName https://hiltonroscoe.com/ns/gufo/xmlns11#AbsentNamespaceName. Clause 2.1 says the namespace name is the IRI when the name is in a namespace, and has no value otherwise. The two cases are the whole slot. There is no before and no after."@en ;
+    rdfs:label "2.1 namespace slot enumeration"@en .
+
+xmlns11:EventB-2_1-absent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:AbsentNamespaceName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#AbsentNamespaceName; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceName. A name that is not in a namespace has no namespace name. That absence is not itself a namespace name. The disjointness has no before and no after."@en ;
+    rdfs:label "2.1 absent namespace name"@en .
+
+xmlns11:EventB-2_1-not-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:ExpandedName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#ExpandedName; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xml11#ElementType. Clause 2.1 defines the expanded name as a pair, and qualified names, not that pair, are what documents use as element and attribute names. The pair is not an element type. The disjointness has no before and no after."@en ;
+    rdfs:label "2.1 expanded name is not an element type"@en .
+
+xmlns11:EventB-2_1-qname a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order of a prefixed name or an unprefixed name. Clause 2.1 says a qualified name is either a prefixed name or an unprefixed name. The parts are present together. The shape is not a phase. A qualified name is not a class in the names closure. carrier: none."@en ;
+    rdfs:label "2.1 qualified-name shape"@en .
+
+xmlns11:EventB-2_1-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Clause 2.1 requires a conforming processor to recognize and act on declarations and prefixes, including attribute names. Clause 6.1 applies a declaration to attribute names in scope. A processor, a parse, and an attribute are not classes in the names closure. https://hiltonroscoe.com/ns/gufo/xml11#documents is imported and does not declare them. https://hiltonroscoe.com/ns/gufo/xml# is not imported, so none of them is a carrier. The document is the recognition machine. That machine has no processor event."@en ;
+    rdfs:label "2.1 processor Event-B coverage"@en .
+
+# --- clause 2.2 -------------------------------------------------------------
+
+xmlns11:EventB-2_2-empty a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:EmptyString ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#EmptyString; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceName. Clause 2.2 says the empty string is a legal IRI reference and cannot be a namespace name. The disjointness has no before and no after."@en ;
+    rdfs:label "2.2 empty string"@en .
+
+xmlns11:EventB-2_2-empty-absent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:EmptyString ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#EmptyString; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xmlns11#AbsentNamespaceName. The empty string is a character sequence. The absence of a namespace name is not that sequence. The disjointness has no before and no after."@en ;
+    rdfs:label "2.2 empty string is not absence"@en .
+
+xmlns11:EventB-2_2-relative a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:RelativeNamespaceName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#RelativeNamespaceName; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceName. Clause 2.2 deprecates a relative IRI reference, including a same-document reference, as a namespace name. Deprecation leaves it a namespace name. The subclass has no before and no after."@en ;
+    rdfs:label "2.2 relative namespace name"@en .
+
+xmlns11:EventB-2_2-iri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:NonUriIriNamespaceName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#NonUriIriNamespaceName; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xmlns11#UriNamespaceName. Clause 2.2 uses an IRI reference as a namespace name, so a name that is not a URI remains a namespace name. The two subclasses are disjoint. The disjointness has no before and no after."@en ;
+    rdfs:label "2.2 IRI that is not a URI"@en .
+
+xmlns11:EventB-2_2-interpretation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlns11:RelativeNamespaceName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#RelativeNamespaceName; class: Undetermined; claim: unresolved. Clause 2.2 records the plenary decision that later specifications define no interpretation for a relative IRI reference used as a namespace name. This edition does not choose one."@en ;
+    rdfs:label "2.2 relative interpretation"@en .
+
+# --- clause 6.1 classifications and the re-declaration -----------------------
+
+xmlns11:EventB-6_1-binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:PrefixedNamespaceBinding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#PrefixedNamespaceBinding; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xmlns11#hasDeclaredNamespaceName. Clause 6.1 binds a prefix to one IRI, and that IRI is a namespace name rather than the empty string. The functional link has no before and no after."@en ;
+    rdfs:label "6.1 prefixed binding"@en .
+
+xmlns11:EventB-6_1-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:PrefixedNamespaceBinding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#PrefixedNamespaceBinding; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xmlns11#PrefixUndeclaration. A prefixed binding associates a prefix with a namespace name. An empty value removes that association instead. The two individuals are disjoint. The disjointness has no before and no after."@en ;
+    rdfs:label "6.1 binding and undeclaration"@en .
+
+xmlns11:EventB-6_1-scope a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:NamespaceWellFormedElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceWellFormedElement; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/xml11#Element. Clause 6.1 extends a declaration's scope from the start of the start-tag to the end of the matching end-tag, or over an empty tag alone, and excludes an inner declaration of the same attribute name. The element and the inner elements are present together. The shape is not a phase."@en ;
+    rdfs:label "6.1 scope"@en .
+
+xmlns11:EventB-6_1-expanded-name a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:ExpandedName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#ExpandedName; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xmlns11#hasNamespaceName. Clause 6.1 says the expanded name of a prefixed name has the IRI to which the prefix is bound as its namespace name. The link's value is part of the expanded name. There is no before and no after."@en ;
+    rdfs:label "6.1 expanded namespace name"@en .
+
+xmlns11:EventB-6_1-local-part a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:ExpandedName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#ExpandedName; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xmlns11#hasLocalName. Clause 6.1 says the local part of a prefixed name is the local name of its expanded name. The link's value is part of the expanded name. There is no before and no after."@en ;
+    rdfs:label "6.1 expanded local name"@en .
+
+xmlns11:EventB-6_1-redeclare a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xmlns11:PrefixedNamespaceBinding ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xmlns11#DeclarationRecognition; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#PrefixedNamespaceBinding; class: Transition; claim: phase = removed / phase = bound. Clause 6.1 permits a later declaration to bind a prefix again after an empty value removed its association. The after-state is a prefixed binding, which is neither acted nor removed. Two machine rows already carry this event, so this passage is not given a third machine: https://hiltonroscoe.com/ns/gufo/xmlns11#EventB-recognize and https://hiltonroscoe.com/ns/gufo/xmlns11#EventB-remove."@en ;
+    rdfs:label "6.1 re-declaration"@en .
+
+# --- clause 7 ---------------------------------------------------------------
+
+xmlns11:EventB-7-document a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:NamespaceWellFormedDocument ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceWellFormedDocument; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xml11#Document. Clause 7 requires a conforming document to be XML 1.1 well-formed and defines a namespace-well-formed document as one that conforms to this specification. The subclass has no before and no after."@en ;
+    rdfs:label "7 document subclass"@en .
+
+xmlns11:EventB-7-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:NamespaceWellFormedElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceWellFormedElement; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xml11#Element. A namespace-well-formed element is an XML 1.1 element. The subclass has no before and no after."@en ;
+    rdfs:label "7 element subclass"@en .
+
+xmlns11:EventB-7-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:NamespaceWellFormedElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceWellFormedElement; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xml11#hasElementType. Clause 7 keeps the XML 1.1 rule that an element has one element type, the uninterpreted name of its tags. That cardinality has no before and no after. The type is not the expanded name."@en ;
+    rdfs:label "7 element type"@en .
+
+xmlns11:EventB-7-expanded a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:NamespaceWellFormedElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceWellFormedElement; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xmlns11#hasExpandedName. A namespace-well-formed element has one expanded name in addition to its element type. That cardinality has no before and no after."@en ;
+    rdfs:label "7 expanded name cardinality"@en .
+
+xmlns11:EventB-7-uses a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xmlns11:NamespaceWellFormedDocument ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xmlns11#NamespaceWellFormedDocument; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xmlns11#usesNamespaceName. A conforming document may use more than one namespace name, and a name need not be a URI. The link is not a single before and after."@en ;
+    rdfs:label "7 namespace names used"@en .
+
+xmlns11:EventB-7-qname a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order of an optional prefix and a local part. Clause 7 requires element and attribute names to match the qualified-name production and to satisfy the namespace constraints, and it follows that each such name contains zero or one colon. The parts are present together. The shape is not a phase. A qualified name is not a class in the names closure. carrier: none."@en ;
+    rdfs:label "7 qualified-name shape"@en .
+
+xmlns11:EventB-7-ncname a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: none; class: Shape; claim: order of name characters with no colon. Clause 7 requires every other token that XML 1.1 well-formedness requires to match Name to match NCName instead, so entity names, processing-instruction targets, and notation names contain no colon. Those tokens are not classes in the names closure. The characters of one token are present together. The shape is not a phase. carrier: none."@en ;
+    rdfs:label "7 NCName shape"@en .
+
+xmlns11:EventB-7-valid a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Clause 7 defines a namespace-valid document as a namespace-well-formed document that is XML 1.1 valid, and it follows that an ID, IDREF, IDREFS, ENTITY, ENTITIES, or NOTATION token contains no colon. Validity and those declared types are not classes in the names closure. https://hiltonroscoe.com/ns/gufo/xml11#documents is imported and does not declare them. https://hiltonroscoe.com/ns/gufo/xml# is not imported, so none of them is a carrier."@en ;
+    rdfs:label "7 namespace validity"@en .
+
+# --- normative clauses with no declaring class ------------------------------
+
+xmlns11:EventB-no-closure a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "5" ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:clauseNumber "8" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. No class under ontology/ declares these clause numbers, and the clauses are not coverage leaves, so there is no closure document. The searched documents are https://hiltonroscoe.com/ns/gufo/xmlns11# and https://hiltonroscoe.com/ns/gufo/xmlns11#names. Clause 1.1 requires documents to follow the namespace constraints. Clause 2.3 compares namespace IRI references as strings, with case distinguished and with no escape added or removed. Clause 3 declares namespaces with the reserved attributes and reserves the xml and xmlns prefixes and names. Clause 4 spells a qualified name as a prefixed or an unprefixed name, and a prefix must be associated with a namespace IRI. Clause 5 gives element and attribute names as qualified names and requires a prefix other than xml or xmlns to have been declared with a non-empty value. Clause 6.2 scopes a default namespace, withholds it from unprefixed attribute names, and lets an empty value mean that no default is in scope. Clause 6.3 forbids two attributes of one tag from sharing an expanded name. Clause 8 requires a processor to report namespace-well-formedness violations, does not require it to check that namespace names are legal IRIs, and defines a namespace-validating processor. The same five-part identity covers each of these clauses. A processor, an attribute, a qualified name, and a comparison result are not carriers."@en ;
+    rdfs:label "clauses without a closure document"@en .

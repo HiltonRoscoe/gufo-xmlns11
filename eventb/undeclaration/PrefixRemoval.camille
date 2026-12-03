@@ -1,0 +1,28 @@
+machine PrefixRemoval /* Abstract machine for clause 6.1. remove drops a prefix association when the declaration value is empty. A prefixed binding stays a different individual. */
+
+sees Xmlns11Undeclaration
+
+variables
+  phase /* Current association phase of the prefix undeclaration. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ bound
+  end
+
+  event remove /* An empty declaration value removes the prefix association. Clause 6.1. */
+  any declaration empty
+  where
+  @grd_phase phase=bound
+  @grd_declaration declaration∈Undeclaration
+  @grd_empty empty∈BOOL
+  @grd_value empty=TRUE
+  then
+  @act_phase phase ≔ removed
+  end
+
+end

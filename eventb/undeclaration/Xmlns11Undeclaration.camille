@@ -1,0 +1,14 @@
+context Xmlns11Undeclaration /* Shallow context for clause 6.1. Undeclaration is a prefix undeclaration. Phase is machine state and is not a gUFO class. The names module does not import this file. */
+
+sets
+  Undeclaration /* Individuals of xmlns11:PrefixUndeclaration. The class stays in the names module. */
+  Phase /* Whether a prefix association is still present. Not an OWL class. */
+
+constants
+  bound
+  removed
+
+axioms
+  @phases partition(Phase,{bound},{removed}) /* A prefix association is either still present or already removed. */
+
+end
