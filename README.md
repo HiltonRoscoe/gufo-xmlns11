@@ -46,10 +46,16 @@ ontology/extracted-manifest.txt  re-extraction of references/
 ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes
 docs/clause-map.md             clause to phase map
+eventb/                        Camille text and the Event-B coverage registry
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
+skills/eventb-spec-reading/
 ci/gate.ps1
 ```
+
+## Event-B
+
+Clauses 2.1 and 6.1 are the transitions. `eventb/recognition/` acts on the namespace declarations of a namespace-well-formed document. `eventb/undeclaration/` removes a prefix association when the declaration value is empty. A later declaration that binds the prefix again stays recorded: those two machines already carry `DeclarationRecognition`, and the new after-state is neither of theirs. The closure of the leaves is `https://hiltonroscoe.com/ns/gufo/xmlns11#names`, which imports gUFO, markup, and `https://hiltonroscoe.com/ns/gufo/xml11#documents`. An attribute, a processor, a parse, and namespace validity are not classes of that closure. `https://hiltonroscoe.com/ns/gufo/xml#` is not imported. Clauses 1.1, 2.3, 3, 4, 5, 6.2, 6.3, and 8 are not leaves, and no class declares those clause numbers, so they have no closure document. gufo-markup has no Event-B model. Document line-break normalization stays in gufo-xml11. The registry does not import the names module. Rodin saves are not committed.
 
 The spine declares no domain class. The names module imports gUFO, markup, and the XML 1.1 documents module. It does not import the spine IRI, because the gate unions these files into that ontology. Do not add classes to another specification's namespace.
 
