@@ -1,0 +1,36 @@
+machine DeclarationRecognition_flag /* Superposition. phase is retained. actedFlag records that the declarations have been acted on. The gluing invariant is phase = acted exactly when actedFlag is TRUE. */
+
+refines DeclarationRecognition
+
+sees Xmlns11Recognition
+
+variables
+  phase /* Retained from DeclarationRecognition. */
+  actedFlag /* The document's declarations have been acted on. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_actedFlag actedFlag∈BOOL
+  @glue phase=acted⇔actedFlag=TRUE /* Gluing invariant. Acted is exactly a completed recognition. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_actedFlag actedFlag ≔ FALSE
+  end
+
+  event recognize /* Act on the declarations whose prefix matches, and record that recognition is complete. Refines recognize. */
+  refines recognize
+  any document matches
+  where
+  @grd_phase phase=pending
+  @grd_document document∈Document
+  @grd_matches matches∈BOOL
+  @grd_prefix matches=TRUE
+  then
+  @act_phase phase ≔ acted
+  @act_actedFlag actedFlag ≔ TRUE
+  end
+
+end

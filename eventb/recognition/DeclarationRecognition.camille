@@ -1,0 +1,26 @@
+machine DeclarationRecognition /* Abstract machine for clause 2.1. recognize acts on the namespace declarations of a conforming document. The processor is not an event of this machine. */
+
+sees Xmlns11Recognition
+
+variables
+  phase /* Current recognition phase of the document. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event recognize /* Declarations and prefixes are recognized and acted on. Clause 2.1. */
+  any document
+  where
+  @grd_phase phase=pending
+  @grd_document document∈Document
+  then
+  @act_phase phase ≔ acted
+  end
+
+end

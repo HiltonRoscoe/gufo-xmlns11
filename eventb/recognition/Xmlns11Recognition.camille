@@ -1,0 +1,14 @@
+context Xmlns11Recognition /* Shallow context for clause 2.1. Document is a namespace-well-formed document. Phase is machine state and is not a gUFO class. The names module does not import this file. */
+
+sets
+  Document /* Individuals of xmlns11:NamespaceWellFormedDocument. The kind stays in the names module. */
+  Phase /* Whether declarations in that document have been acted on. Not an OWL class. */
+
+constants
+  pending
+  acted
+
+axioms
+  @phases partition(Phase,{pending},{acted}) /* The document is either still awaiting recognition or the declarations have been acted on. */
+
+end
